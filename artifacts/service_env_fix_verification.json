@@ -1,0 +1,33 @@
+{
+  "time": "2026-10-20T01:12:20-04:00",
+  "service": "salt-reproduction-full.service",
+  "status": {
+    "stage": "train_tokenizers",
+    "pid": 3216420,
+    "updated_unix": 1792472869.3603182,
+    "gpus": {
+      "vq": "0,1",
+      "salt": "2,3"
+    }
+  },
+  "vq": {
+    "step": 3150,
+    "seconds_per_step": 0.08116359263658524,
+    "recon": 0.14226557314395905,
+    "vq": 0.2748806159943342,
+    "align": 0.0,
+    "gradient_norm": 0.18234758079051971,
+    "peak_gpu_gib": 0.06310749053955078,
+    "global_batch_size": 128
+  },
+  "salt": {
+    "step": 200,
+    "seconds_per_step": 1.0803798623383045,
+    "recon": 0.25632721465080976,
+    "vq": 0.017519814311526716,
+    "align": 5.561204582452774,
+    "gradient_norm": 0.33562809228897095,
+    "peak_gpu_gib": 1.5911660194396973,
+    "global_batch_size": 128
+  }
+}

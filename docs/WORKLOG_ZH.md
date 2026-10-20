@@ -89,3 +89,16 @@
 **验证：** 新增5个本地HTTP测试，覆盖Range续传、中途断流重试、忽略Range时安全重写、核验后跳过完整文件，以及失败不发布完整文件。连同原6项核心检查，共11项通过。新下载器启动后实际核验并跳过350个已有完整文件，已有partials继续增长并陆续转为完整分片；服务为active。旧失败状态和日志保存在 `artifacts/full/failure_20261019/`。
 
 目前仍没有正式训练/评估结果；完整流水线已恢复为 `download_bridge` 阶段。当前用户Linger=no，未改动账户设置，独立服务不等于重启后自动运行。
+
+
+## 2026-10-20：修复服务环境并启动正式训练
+
+截至 2026-10-20T01:12:20-04:00，完整BridgeV2的1,152个分片已经下载，预处理得到39,079条episode（train35,166 / val3,913，25类）。这是本实现的独立数据划分，仍不等同于论文的27,271条/17类。
+
+上一轮于双卡训练初始化失败，NCCL日志明确记录 `nvmlInit_v2() failed: Driver/library version mismatch`。宿主内核模块为580.159.03，默认用户态NVML为580.178.04；终端中已有的匹配兼容库路径没有进入systemd用户服务。
+
+修改 `scripts/run_full_service.sh`：仅在检测到匹配内核版本时加载用户已有的进程级兼容脚本，显式用 `--setenv` 将CUDA/EGL/GLX/Vulkan相关变量传给本服务。未更改系统驱动、未重载内核模块、未修改其它服务的环境。
+
+已验证NVML初始化返回0，并重启 `salt-reproduction-full.service`。已观察到VQ与SALT两组正式optimizer steps持续增长；GPU0/1运行VQ，GPU2/3运行SALT。此次状态快照保存于 `artifacts/service_env_fix_verification.json`，实时状态仍以 `scripts/status.py` 为准。完整训练与模拟评估尚未结束。
+
+本次同时做了只读存储审计，未删除数据或模型。报告位于 `/home/fenghao/workspace/storage-audit-20261020/`，不把其他用户的目录统计纳入本实验代码发布包。

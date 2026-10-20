@@ -155,3 +155,8 @@ systemctl --user stop salt-reproduction-full.service
 | 语言纠错/码替换 | `minivla.py: predict_chunk`、`policy_interface.py` | 先离线检查动作变化，再做配对仿真；码的相关性不是可编辑因果语义 |
 
 发布给队友时分享源码、configs、`sources/lock.json`、patches、manifest/statistics、实验日志和配套 tokenizer+policy checkpoint。`data/`、`models/`、`third_party/` 默认不进入 git；通过脚本重新取资源。不要用 `git add -f` 把124GB原始数据和多GB权重硬塞进代码仓库。
+
+
+### 本机用户服务的NVIDIA环境
+
+当前服务器内核与默认NVML库版本不同。`run_full_service.sh` 会在内核为580.159.03时加载现有 `$HOME/use-nvidia-580159.sh`，并把匹配的库及渲染环境显式传给SALT用户服务。仅在终端里source该脚本不足以改变systemd用户管理器的环境。使用 `bash scripts/run_full_service.sh` 启动；不要直接绕过包装器启动同名服务。此修复只影响SALT服务，不修改全机驱动。
