@@ -1,0 +1,14 @@
+accumulation_steps: 1
+base: models/minivla-base
+batch_size: 1
+data: data/bridge_smoke
+freeze_vision: true
+global_batch_size: 2
+learning_rate: 2.0e-05
+log_every: 1
+max_steps: 2
+out: artifacts/policy_ddp_smoke
+save_every: 2
+seed: 42
+tokenizer_checkpoint: artifacts/vq_smoke/latest.pt
+weight_decay: 0.0

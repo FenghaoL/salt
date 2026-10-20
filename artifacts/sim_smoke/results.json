@@ -1,0 +1,54 @@
+[
+  {
+    "task": "widowx_spoon_on_towel",
+    "seed": 1000,
+    "steps": 8,
+    "image_shape": [
+      480,
+      640,
+      3
+    ],
+    "instruction": "put the spoon on the towel",
+    "reset_step_render": "passed",
+    "policy_evaluation": false
+  },
+  {
+    "task": "widowx_carrot_on_plate",
+    "seed": 1000,
+    "steps": 8,
+    "image_shape": [
+      480,
+      640,
+      3
+    ],
+    "instruction": "put carrot on plate",
+    "reset_step_render": "passed",
+    "policy_evaluation": false
+  },
+  {
+    "task": "widowx_stack_cube",
+    "seed": 1000,
+    "steps": 8,
+    "image_shape": [
+      480,
+      640,
+      3
+    ],
+    "instruction": "stack the green block on the yellow block",
+    "reset_step_render": "passed",
+    "policy_evaluation": false
+  },
+  {
+    "task": "widowx_put_eggplant_in_basket",
+    "seed": 1000,
+    "steps": 8,
+    "image_shape": [
+      480,
+      640,
+      3
+    ],
+    "instruction": "put eggplant into yellow basket",
+    "reset_step_render": "passed",
+    "policy_evaluation": false
+  }
+]

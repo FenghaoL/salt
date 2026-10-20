@@ -1,0 +1,12 @@
+diff --git a/prismatic/vla/__init__.py b/prismatic/vla/__init__.py
+index 5d2af70..80f3f52 100644
+--- a/prismatic/vla/__init__.py
++++ b/prismatic/vla/__init__.py
+@@ -1 +1,6 @@
+-from .materialize import get_vla_dataset_and_collator
++"""Load RLDS datasets lazily so model inference does not require TensorFlow."""
++def __getattr__(name):
++    if name == 'get_vla_dataset_and_collator':
++        from .materialize import get_vla_dataset_and_collator
++        return get_vla_dataset_and_collator
++    raise AttributeError(name)

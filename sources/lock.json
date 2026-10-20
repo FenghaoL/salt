@@ -1,0 +1,73 @@
+{
+  "checked_date": "2026-10-19",
+  "git": {
+    "openvla-mini": {
+      "url": "https://github.com/Stanford-ILIAD/openvla-mini.git",
+      "commit": "0822b36227b5a771be4eb2680e34c559734c8fdc"
+    },
+    "SimplerEnv": {
+      "url": "https://github.com/simpler-env/SimplerEnv.git",
+      "commit": "eddb5690749a1e34267807c0f7b5eede323918d7"
+    },
+    "related-research": {
+      "url": "https://github.com/JTSIV1/VLA-in-reverse-VA-to-L-classifier.git",
+      "commit": "54695de5d89bcbcc1b05677310bf727e511502f9"
+    },
+    "vq_bet_official": {
+      "url": "https://github.com/jayLEE0301/vq_bet_official.git",
+      "commit": "09d4851288ca5deaaa1ab367a208e520f8ee9a84"
+    }
+  },
+  "models": [
+    {
+      "repo": "Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "local_dir": "models/Qwen2.5-0.5B",
+      "files": [
+        "*.json",
+        "*.safetensors",
+        "*.txt",
+        "LICENSE"
+      ]
+    },
+    {
+      "repo": "Stanford-ILIAD/prism-qwen25-extra-dinosiglip-224px-0_5b",
+      "revision": "5cfd2cc6da00c06e0be7abf35d43ec792d8e9498",
+      "local_dir": "models/minivla-base",
+      "files": [
+        "config.json",
+        "config.yaml",
+        "README.md",
+        "checkpoints/step-020792-epoch-01-loss=0.5268.pt"
+      ]
+    },
+    {
+      "repo": "Stanford-ILIAD/pretrain_vq",
+      "revision": "30ef2227f97dde1abb6d522ea80af85384235008",
+      "local_dir": "models/upstream-vq-reference",
+      "files": [
+        "pretrain_modvq*/config.json",
+        "pretrain_modvq*/checkpoints/model.pt"
+      ]
+    },
+    {
+      "repo": "timm/vit_large_patch14_reg4_dinov2.lvd142m",
+      "revision": "f3c408e77602bb412aa65fb03dfa0d5f95cb3832",
+      "files": [
+        "model.safetensors",
+        "config.json"
+      ]
+    },
+    {
+      "repo": "timm/ViT-SO400M-14-SigLIP",
+      "revision": "9179d15177ece40964c50492136eda2f3e0c9f61",
+      "files": [
+        "open_clip_model.safetensors",
+        "open_clip_config.json"
+      ]
+    }
+  ],
+  "paper": "https://arxiv.org/html/2608.10484v1",
+  "paper_version": "v1",
+  "simulation_submodule": "ef7a4d4fdf4b69f2c2154db5b15b9ac8dfe10682"
+}

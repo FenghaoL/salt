@@ -1,0 +1,34 @@
+{
+  "seed": 42,
+  "sources": [
+    {
+      "file": "bridge_dataset-train.tfrecord-00000-of-01024",
+      "sha256": "04e67b7ba8c66a1990d72f9fb2d0861d1203623c74d9d2c4d4678f928ba4f579",
+      "bytes": 108381239
+    }
+  ],
+  "manifest_sha256": "8a8e5ad28311dcd898408f4b057424f9ff4cb49518f1de1015da41c0484286f5",
+  "normalization_sha256": "0204bc18ae45fafc3d253ba64b0e07cea33dc8bb5b112e40afc50589fd263aa1",
+  "episodes": 30,
+  "splits": {
+    "train": 28,
+    "val": 2
+  },
+  "verbs": {
+    "put": 8,
+    "take": 3,
+    "pick": 2,
+    "move": 12,
+    "reach": 1,
+    "sweep": 2,
+    "unfold": 1,
+    "fold": 1
+  },
+  "rejected": {
+    "empty_instruction": 19,
+    "no_spacy_verb": 2,
+    "low_frequency_verb": 1
+  },
+  "min_verb_train_count": 1,
+  "warning": "Independent filtering/split; NOT author episode IDs; partial downloads are smoke data only"
+}

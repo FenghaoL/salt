@@ -1,0 +1,2 @@
+# Generated terminal logs retain original formatting for experiment audit.
+artifacts/** -whitespace

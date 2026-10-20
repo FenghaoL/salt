@@ -1,0 +1,23 @@
+accumulation_steps: 32
+alignment_model: models/Qwen2.5-0.5B
+alignment_revision: 060db6499f32faf8b98477b0a26969ef7d8b9987
+alignment_weight: 0.0
+batch_size: 4
+data: data/bridge_full
+global_batch_size: 128
+learning_rate: 0.0001
+log_every: 50
+max_steps: 20000
+model:
+  action_dim: 7
+  codes: 256
+  commitment: 0.25
+  groups: 7
+  hidden: 128
+  horizon: 8
+  latent_dim: 896
+out: artifacts/vq_single_gpu
+save_every: 500
+seed: 42
+warmup_steps: 200
+weight_decay: 0.0001

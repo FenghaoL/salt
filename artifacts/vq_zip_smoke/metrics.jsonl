@@ -1,0 +1,2 @@
+{"step": 1, "seconds_per_step": 0.3469757828861475, "recon": 0.3127777874469757, "vq": 0.006708920001983643, "align": 0.0, "gradient_norm": 0.0876491367816925, "peak_gpu_gib": 0.05096244812011719, "global_batch_size": 4}
+{"step": 10, "seconds_per_step": 0.004678715020418167, "recon": 0.32558807730674744, "vq": 0.006580173037946224, "align": 0.0, "gradient_norm": 0.07039773464202881, "peak_gpu_gib": 0.0509638786315918, "global_batch_size": 4}

@@ -1,0 +1,8 @@
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+{"step": 1, "seconds_per_step": 0.3501469101756811, "recon": 0.31035611033439636, "vq": 0.006722835823893547, "align": 0.0, "gradient_norm": 0.08242898434400558, "peak_gpu_gib": 0.05852937698364258, "global_batch_size": 4}
+{"step": 5, "seconds_per_step": 0.005531772971153259, "recon": 0.3261066973209381, "vq": 0.006782968062907457, "align": 0.0, "gradient_norm": 0.08602116256952286, "peak_gpu_gib": 0.05852937698364258, "global_batch_size": 4}
+{"step": 10, "seconds_per_step": 0.005539244040846825, "recon": 0.30000463128089905, "vq": 0.0063047329895198345, "align": 0.0, "gradient_norm": 0.0819474458694458, "peak_gpu_gib": 0.05852937698364258, "global_batch_size": 4}
+{"optimizer_step": 10, "heldout_reconstruction_l1": 0.2745143934566542, "validation_episodes": 2, "elapsed_seconds": 0.4925627373158932, "status": "smoke"}

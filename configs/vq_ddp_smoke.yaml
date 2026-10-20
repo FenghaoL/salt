@@ -1,0 +1,16 @@
+seed: 42
+data: data/bridge_smoke
+out: artifacts/vq_ddp_smoke
+model: {horizon: 8, action_dim: 7, latent_dim: 896, groups: 7, codes: 256, hidden: 128, commitment: 0.25}
+alignment_weight: 0.0
+alignment_model: models/Qwen2.5-0.5B
+alignment_revision: 060db6499f32faf8b98477b0a26969ef7d8b9987
+learning_rate: 0.0001
+weight_decay: 0.0001
+batch_size: 2
+accumulation_steps: 1
+global_batch_size: 4
+max_steps: 10
+warmup_steps: 10
+save_every: 5
+log_every: 5

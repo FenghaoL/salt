@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "salt-reproduction"
+version = "0.1.0"
+description = "Auditable independent implementation of SALT action tokenization"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.2", "numpy<2", "transformers>=4.45,<5", "huggingface-hub", "PyYAML", "google-crc32c", "protobuf"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

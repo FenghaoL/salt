@@ -1,0 +1,22 @@
+{
+  "accumulation_steps": 1,
+  "base": "models/minivla-base",
+  "batch_size": 1,
+  "data": "data/bridge_smoke",
+  "freeze_vision": true,
+  "global_batch_size": 1,
+  "learning_rate": 2e-05,
+  "log_every": 1,
+  "max_steps": 3,
+  "out": "artifacts/policy_salt_smoke",
+  "save_every": 3,
+  "seed": 42,
+  "tokenizer_checkpoint": "artifacts/salt_smoke/latest.pt",
+  "weight_decay": 0.0,
+  "data_fingerprints": {
+    "manifest.jsonl": "4c8467bf4f9e1f92b8ff5cd6b3aad3f7dcb93f32a828d07bee2f4c9f1ff07f20",
+    "normalization.json": "0204bc18ae45fafc3d253ba64b0e07cea33dc8bb5b112e40afc50589fd263aa1"
+  },
+  "tokenizer_sha256": "0989e3287ab5116ce0d7f3dea34c93bec9c12c91982d983043959d668c53805b",
+  "base_config_sha256": "994e152a9492e3d2ac200d0cb1107454547a0b8d8833f9f7f457b870f7e25ee9"
+}

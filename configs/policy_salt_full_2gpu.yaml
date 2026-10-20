@@ -1,0 +1,14 @@
+accumulation_steps: 16
+base: models/minivla-base
+batch_size: 4
+data: data/bridge_full
+freeze_vision: false
+global_batch_size: 128
+learning_rate: 2.0e-05
+log_every: 25
+max_steps: 15000
+out: artifacts/full/salt_policy
+save_every: 500
+seed: 42
+tokenizer_checkpoint: artifacts/full/salt_tokenizer/latest.pt
+weight_decay: 0.0

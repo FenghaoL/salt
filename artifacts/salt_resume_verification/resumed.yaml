@@ -1,0 +1,24 @@
+accumulation_steps: 1
+alignment_model: models/Qwen2.5-0.5B
+alignment_revision: 060db6499f32faf8b98477b0a26969ef7d8b9987
+alignment_weight: 0.1
+batch_size: 4
+data: data/bridge_smoke
+global_batch_size: 4
+learning_rate: 0.0001
+log_every: 10
+max_steps: 6
+model:
+  action_dim: 7
+  codes: 256
+  commitment: 0.25
+  groups: 7
+  hidden: 128
+  horizon: 8
+  latent_dim: 896
+out: artifacts/salt_resume_verification/resumed
+prompt: 'Describe the robot action: '
+save_every: 3
+seed: 42
+warmup_steps: 10
+weight_decay: 0.0001

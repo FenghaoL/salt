@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-19",
+  "scope": "engineering smoke checks; formal full experiment pending",
+  "core_tests": 6,
+  "vq_resume": {
+    "tokenizer": true,
+    "optimizer": true,
+    "scheduler": true,
+    "step": true
+  },
+  "salt_resume": {
+    "tokenizer": true,
+    "optimizer": true,
+    "scheduler": true,
+    "step": true
+  },
+  "full_vision_policy_batch128": "two updates passed; peak 23.89 GiB",
+  "vq_end_to_end_tasks": 4,
+  "salt_end_to_end_tasks": 4,
+  "formal_status_file": "artifacts/full/status.json"
+}

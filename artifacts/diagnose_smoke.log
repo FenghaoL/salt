@@ -1,0 +1,81 @@
+{
+  "train": {
+    "episodes": 28,
+    "reconstruction_l1": 0.28621274603635444,
+    "active_codes_per_group": [
+      1,
+      5,
+      6,
+      6,
+      10,
+      15,
+      14
+    ],
+    "perplexity_per_group": [
+      1.0,
+      1.8020871643380796,
+      3.358793122101341,
+      3.802469968764254,
+      2.883591467002653,
+      7.250845915653963,
+      3.5771623278169864
+    ],
+    "chunks": 135
+  },
+  "val": {
+    "episodes": 2,
+    "reconstruction_l1": 0.2474068380230642,
+    "active_codes_per_group": [
+      1,
+      1,
+      3,
+      3,
+      4,
+      4,
+      6
+    ],
+    "perplexity_per_group": [
+      1.0,
+      1.0,
+      2.586409289858933,
+      2.4545555958911476,
+      3.216463455324144,
+      3.298769776932236,
+      4.472135954999579
+    ],
+    "chunks": 10
+  },
+  "first_group_selectivity": {
+    "verbs": [
+      "fold",
+      "move",
+      "pick",
+      "put",
+      "reach",
+      "sweep",
+      "take",
+      "unfold"
+    ],
+    "selected_code_ids": [
+      168
+    ],
+    "training_counts": [
+      135
+    ],
+    "train_probabilities": [
+      [
+        0.02962962962962963,
+        0.37777777777777777,
+        0.08888888888888889,
+        0.28888888888888886,
+        0.014814814814814815,
+        0.08148148148148149,
+        0.08148148148148149,
+        0.037037037037037035
+      ]
+    ],
+    "minimum_count": 100
+  },
+  "checkpoint_sha256": "0989e3287ab5116ce0d7f3dea34c93bec9c12c91982d983043959d668c53805b",
+  "warning": "Per-code selection on training data is descriptive, not causal evidence or a verb-probe F1"
+}

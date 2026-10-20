@@ -1,0 +1,9 @@
+{
+  "alignment_cross_entropy": 6.52957820892334,
+  "encoder_gradient_norm": 4.47289514541626,
+  "codebooks_gradient_norm": 19.269699096679688,
+  "gain_gradient": -0.2741994559764862,
+  "lm_parameters_with_grad": 0,
+  "lm_trainable_parameters": 0,
+  "target_episodes": 2
+}

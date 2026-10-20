@@ -1,0 +1,31 @@
+{
+  "accumulation_steps": 16,
+  "alignment_model": "models/Qwen2.5-0.5B",
+  "alignment_revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "alignment_weight": 0.1,
+  "batch_size": 4,
+  "data": "data/bridge_smoke",
+  "global_batch_size": 128,
+  "learning_rate": 0.0001,
+  "log_every": 1,
+  "max_steps": 2,
+  "model": {
+    "action_dim": 7,
+    "codes": 256,
+    "commitment": 0.25,
+    "groups": 7,
+    "hidden": 128,
+    "horizon": 8,
+    "latent_dim": 896
+  },
+  "out": "artifacts/salt_ddp_batch128_smoke",
+  "prompt": "Describe the robot action: ",
+  "save_every": 2,
+  "seed": 42,
+  "warmup_steps": 200,
+  "weight_decay": 0.0001,
+  "data_fingerprints": {
+    "manifest.jsonl": "4c8467bf4f9e1f92b8ff5cd6b3aad3f7dcb93f32a828d07bee2f4c9f1ff07f20",
+    "normalization.json": "0204bc18ae45fafc3d253ba64b0e07cea33dc8bb5b112e40afc50589fd263aa1"
+  }
+}
