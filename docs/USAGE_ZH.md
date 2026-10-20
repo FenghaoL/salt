@@ -123,24 +123,24 @@ tail -f artifacts/full/supervisor.log
 tail -f artifacts/full/salt_tokenizer.log
 ```
 
-`artifacts/full/supervisor.pid` 记录后台 supervisor；该进程脱离终端运行。阶段依次为下载、数据准备、两种 tokenizer、诊断、两套策略、正式仿真。VQ 用 GPU0/1，SALT 用 GPU2/3；评估串行用 GPU0。失败会写 `status.json: failed`，并停止进入后续阶段。不要在后台流水线还活着时再启动一份。
-
-如需停止后续训练，在宿主终端运行：
+后台主线现在由 `salt-reproduction-full.service` 用户服务管理，位于用户服务的独立 cgroup，不再依赖启动命令所在的工具会话。阶段依次为下载、数据准备、两种 tokenizer、诊断、两套策略、正式仿真。VQ 用 GPU0/1，SALT 用 GPU2/3；评估串行用 GPU0。失败写入 `status.json: failed`，停止后续阶段，不无限重试训练错误。
 
 ```bash
-kill -TERM "$(cat artifacts/full/supervisor.pid)"
+# 启动或恢复；已运行时直接返回，不会启动重复流水线
+bash scripts/run_full_service.sh
+systemctl --user status salt-reproduction-full.service
+
+# 停止整个主线及其下载/训练子进程
+systemctl --user stop salt-reproduction-full.service
 ```
 
-当前下载进程是启动 supervisor 前已存在的独立进程，supervisor 只等待它；停止 supervisor 不会停止该下载器。需要停止下载时，可对 `artifacts/full/download.pid` 中记录的 PID 发送 TERM。训练已有周期 checkpoint；训练脚本自身会捕获 TERM 在更新边界保存，torchrun/作业管理器仍可能施加自己的退出期限。
+下载器每10秒更新 `data/raw/download_progress.json` 和 `artifacts/full/download.log`；每文件最多5次重试，网络读取超时60秒。已完成文件通过远端Content-Length核对后跳过；`.partial` 使用HTTP Range续传；服务器忽略Range时从头覆盖该临时文件，避免拼接损坏。完成清单 `downloads.json` 只在全部成功后原子写入。完整TFRecord CRC验证仍在预处理阶段执行，文件长度检查不替代CRC。
 
-确认旧进程退出后，可从断点重新启动：
+`artifacts/full/supervisor.pid` 和 `download.pid` 记录本次PID；下载器自己也写 `data/raw/download.pid`。当前下载由supervisor启动，停止服务会一并终止它，完整分片和临时文件都会保留，重新启动会继续。2026-10-19的旧下载器曾独立挂在工具会话下，该方式已替换。
 
-```bash
-nohup .venv/bin/python -u scripts/run_full.py \
-  > artifacts/full/supervisor.log 2>&1 &
-```
+当前账户 `Linger=no`：服务已独立于本次工具会话，但注销所有登录会话、机器重启或停止用户服务管理器仍可能使它退出。这里没有修改账户的linger设置，也没有配置开机自启。再次运行上述启动命令即可恢复。
 
-此命令会检查数据阶段并对已有训练 checkpoint 续训。如果原下载器仍活着，应使用 `--active-download-pid <download_pid>` 接管等待，不能启动重复下载。`status.py` 的进程检查应在宿主终端运行；受限沙箱中的 `/proc` 可能看不到宿主 PID。
+`status.py` 的进程检查应在宿主终端运行；受限沙箱中的 `/proc` 可能看不到宿主 PID。训练脚本捕获TERM在更新边界保存；服务停止提供180秒退出窗口，仍应保留周期checkpoint。
 
 ## 修改研究问题的入口
 

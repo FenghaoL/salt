@@ -10,3 +10,8 @@ print(f'Raw shards: {len(complete)} complete; {sum(f.stat().st_size for f in fil
 for name in ['vq_tokenizer','salt_tokenizer','vq_policy','salt_policy']:
     metrics=root/name/'metrics.jsonl'
     if metrics.exists(): print(name,metrics.read_text().splitlines()[-1])
+
+progress=Path('data/raw/download_progress.json')
+if progress.exists():
+    d=json.loads(progress.read_text())
+    print('Download:', json.dumps({k:d[k] for k in ['status','pid','updated_unix','complete_files','total_files','skipped_existing_files','bytes_transferred_this_run','error']}))

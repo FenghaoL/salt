@@ -45,6 +45,7 @@ def main():
         if offline: e['HF_HUB_OFFLINE']='1'
         log=(run/(name+'.log')).open('a')
         proc=subprocess.Popen(cmd,env=e,stdout=log,stderr=subprocess.STDOUT); log.close(); children.append(proc)
+        if name=='download': (run/'download.pid').write_text(str(proc.pid)+'\n')
         return proc
     def wait(procs):
         while any(p.poll() is None for p in procs):
