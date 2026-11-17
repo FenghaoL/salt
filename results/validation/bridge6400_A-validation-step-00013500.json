@@ -1,0 +1,16 @@
+{
+  "step": 13500,
+  "split": "val",
+  "trajectory_prefix": 1024,
+  "max_frames_per_trajectory": 4,
+  "frames": 3072,
+  "sample_sha256": "77837b7f588969c0a041e4989e96ea4dd17fd33e4c965fda786225beb535fe97",
+  "dtype": "bf16",
+  "supervised_tokens": 27648,
+  "nll_sum": 139339.42571640015,
+  "action_tokens": 21504,
+  "correct_action_tokens": 2911,
+  "exact_code_chunks": 73,
+  "cross_entropy": 5.039765108376741,
+  "action_token_accuracy": 0.1353701636904762
+}

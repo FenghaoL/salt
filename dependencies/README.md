@@ -1,0 +1,1 @@
+These are the exact checked-out third-party commits used on Great Lakes. No external repositories or weight files are vendored. Tracked changes, if present, are saved as patches. Obtain each upstream dependency at its recorded commit, honor its original license, and initialize required submodules.

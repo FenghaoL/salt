@@ -1,7 +1,0 @@
-{
-  "optimizer_step": 6,
-  "heldout_reconstruction_l1": 0.27549245826986307,
-  "validation_episodes": 2,
-  "elapsed_seconds": 1.0447619035840034,
-  "status": "independent_reimplementation"
-}

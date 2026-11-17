@@ -1,3 +1,0 @@
-Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
-{"step": 4, "seconds_per_step": 0.6172036435455084, "recon": 0.34410133957862854, "vq": 0.0068372865207493305, "align": 6.434455394744873, "gradient_norm": 1.3990622758865356, "peak_gpu_gib": 1.2269020080566406, "global_batch_size": 4}
-{"optimizer_step": 6, "heldout_reconstruction_l1": 0.27549245826986307, "validation_episodes": 2, "elapsed_seconds": 0.8089769445359707, "status": "independent_reimplementation"}

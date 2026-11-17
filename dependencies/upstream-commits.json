@@ -1,0 +1,20 @@
+[
+  {
+    "name": "openvla-mini",
+    "commit": "0822b36227b5a771be4eb2680e34c559734c8fdc",
+    "origin": "https://github.com/Stanford-ILIAD/openvla-mini.git",
+    "tracked_modifications": false
+  },
+  {
+    "name": "vq_bet_official",
+    "commit": "09d4851288ca5deaaa1ab367a208e520f8ee9a84",
+    "origin": "https://github.com/jayLEE0301/vq_bet_official.git",
+    "tracked_modifications": false
+  },
+  {
+    "name": "SimplerEnv",
+    "commit": "eddb5690749a1e34267807c0f7b5eede323918d7",
+    "origin": "https://github.com/simpler-env/SimplerEnv.git",
+    "tracked_modifications": false
+  }
+]

@@ -1,0 +1,63 @@
+{
+  "experiment": "bridge27575_original",
+  "label": "27575原基准",
+  "dataset_trajectories": 27575,
+  "schedule": "constant2e-5",
+  "step": 15000,
+  "final_training_loss": 3.0311713218688965,
+  "last100_training_loss": 2.9050777769088745,
+  "validation_ce": null,
+  "validation_action_accuracy": null,
+  "validation_frames": null,
+  "validation_sample_sha256": null,
+  "successes": 29,
+  "episodes": 96,
+  "success_rate": 0.3020833333333333,
+  "per_task": [
+    {
+      "task": "widowx_spoon_on_towel",
+      "successes": 7,
+      "episodes": 24,
+      "invalid_action_tokens": 0
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "successes": 12,
+      "episodes": 24,
+      "invalid_action_tokens": 0
+    },
+    {
+      "task": "widowx_stack_cube",
+      "successes": 1,
+      "episodes": 24,
+      "invalid_action_tokens": 0
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "successes": 9,
+      "episodes": 24,
+      "invalid_action_tokens": 0
+    }
+  ],
+  "protocol": {
+    "protocol_version": 2,
+    "global_step": 15000,
+    "episodes_per_task": 24,
+    "seed_start": 1000,
+    "seed": 7,
+    "max_steps": 150,
+    "dtype": "fp32",
+    "action_execution": "open_loop_8; execute all eight RVQ actions before replanning",
+    "image_preprocess": "PIL RGB resize 224; no center crop; training image transform",
+    "success": "info.success (never inferred from termination alone)",
+    "simulation": "SimplerEnv prepackaged visual matching; WidowX; 5 Hz",
+    "policy_device": "cpu",
+    "render_device": "cuda:0",
+    "environment_step_limit": 150
+  },
+  "microbatch": 8,
+  "accumulation": 16,
+  "cpus": 4,
+  "gradient_checkpointing": "enabled in historical trainer; not explicit in run.json",
+  "shared_prefix": null
+}

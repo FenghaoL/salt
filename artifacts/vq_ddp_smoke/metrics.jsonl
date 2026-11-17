@@ -1,3 +1,0 @@
-{"step": 1, "seconds_per_step": 0.3501469101756811, "recon": 0.31035611033439636, "vq": 0.006722835823893547, "align": 0.0, "gradient_norm": 0.08242898434400558, "peak_gpu_gib": 0.05852937698364258, "global_batch_size": 4}
-{"step": 5, "seconds_per_step": 0.005531772971153259, "recon": 0.3261066973209381, "vq": 0.006782968062907457, "align": 0.0, "gradient_norm": 0.08602116256952286, "peak_gpu_gib": 0.05852937698364258, "global_batch_size": 4}
-{"step": 10, "seconds_per_step": 0.005539244040846825, "recon": 0.30000463128089905, "vq": 0.0063047329895198345, "align": 0.0, "gradient_norm": 0.0819474458694458, "peak_gpu_gib": 0.05852937698364258, "global_batch_size": 4}

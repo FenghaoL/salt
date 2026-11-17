@@ -1,0 +1,510 @@
+{
+  "experiments": [
+    {
+      "experiment": "bridge6400_original",
+      "label": "6400最初基准",
+      "dataset_trajectories": 6400,
+      "schedule": "constant2e-5",
+      "step": 15000,
+      "final_training_loss": 0.5274182558059692,
+      "last100_training_loss": 0.5422579544782639,
+      "validation_ce": 5.503255093780656,
+      "validation_action_accuracy": 0.13713727678571427,
+      "validation_frames": 3072,
+      "validation_sample_sha256": "77837b7f588969c0a041e4989e96ea4dd17fd33e4c965fda786225beb535fe97",
+      "successes": 34,
+      "episodes": 96,
+      "success_rate": 0.3541666666666667,
+      "per_task": [
+        {
+          "task": "widowx_spoon_on_towel",
+          "successes": 10,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        },
+        {
+          "task": "widowx_carrot_on_plate",
+          "successes": 5,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        },
+        {
+          "task": "widowx_stack_cube",
+          "successes": 9,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        },
+        {
+          "task": "widowx_put_eggplant_in_basket",
+          "successes": 10,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        }
+      ],
+      "protocol": {
+        "protocol_version": 2,
+        "global_step": 15000,
+        "episodes_per_task": 24,
+        "seed_start": 1000,
+        "seed": 7,
+        "max_steps": 150,
+        "dtype": "fp32",
+        "action_execution": "open_loop_8; execute all eight RVQ actions before replanning",
+        "image_preprocess": "PIL RGB resize 224; no center crop; training image transform",
+        "success": "info.success (never inferred from termination alone)",
+        "simulation": "SimplerEnv prepackaged visual matching; WidowX; 5 Hz",
+        "policy_device": "cpu",
+        "render_device": "cuda:0",
+        "environment_step_limit": 150
+      },
+      "microbatch": 32,
+      "accumulation": 4,
+      "cpus": 2,
+      "gradient_checkpointing": false,
+      "shared_prefix": null
+    },
+    {
+      "experiment": "bridge6400_lr5",
+      "label": "6400五倍峰值余弦",
+      "dataset_trajectories": 6400,
+      "schedule": "warmup300 to1e-4; cosine to2e-6",
+      "step": 15000,
+      "final_training_loss": 0.7639239430427551,
+      "last100_training_loss": 0.7498025315999984,
+      "validation_ce": null,
+      "validation_action_accuracy": null,
+      "validation_frames": null,
+      "validation_sample_sha256": null,
+      "successes": 0,
+      "episodes": 96,
+      "success_rate": 0.0,
+      "per_task": [
+        {
+          "task": "widowx_spoon_on_towel",
+          "successes": 0,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        },
+        {
+          "task": "widowx_carrot_on_plate",
+          "successes": 0,
+          "episodes": 24,
+          "invalid_action_tokens": 2
+        },
+        {
+          "task": "widowx_stack_cube",
+          "successes": 0,
+          "episodes": 24,
+          "invalid_action_tokens": 1
+        },
+        {
+          "task": "widowx_put_eggplant_in_basket",
+          "successes": 0,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        }
+      ],
+      "protocol": {
+        "protocol_version": 2,
+        "global_step": 15000,
+        "episodes_per_task": 24,
+        "seed_start": 1000,
+        "seed": 7,
+        "max_steps": 150,
+        "dtype": "fp32",
+        "action_execution": "open_loop_8; execute all eight RVQ actions before replanning",
+        "image_preprocess": "PIL RGB resize 224; no center crop; training image transform",
+        "success": "info.success (never inferred from termination alone)",
+        "simulation": "SimplerEnv prepackaged visual matching; WidowX; 5 Hz",
+        "policy_device": "cpu",
+        "render_device": "cuda:0",
+        "environment_step_limit": 150
+      },
+      "microbatch": 32,
+      "accumulation": 4,
+      "cpus": 2,
+      "gradient_checkpointing": false,
+      "shared_prefix": null
+    },
+    {
+      "experiment": "bridge6400_A",
+      "label": "6400分支A",
+      "dataset_trajectories": 6400,
+      "schedule": "constant2e-5",
+      "step": 15000,
+      "final_training_loss": 0.5675342082977295,
+      "last100_training_loss": 0.5486780798435211,
+      "validation_ce": 5.554310037909697,
+      "validation_action_accuracy": 0.13197544642857142,
+      "validation_frames": 3072,
+      "validation_sample_sha256": "77837b7f588969c0a041e4989e96ea4dd17fd33e4c965fda786225beb535fe97",
+      "successes": 40,
+      "episodes": 96,
+      "success_rate": 0.4166666666666667,
+      "per_task": [
+        {
+          "task": "widowx_spoon_on_towel",
+          "successes": 12,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        },
+        {
+          "task": "widowx_carrot_on_plate",
+          "successes": 9,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        },
+        {
+          "task": "widowx_stack_cube",
+          "successes": 2,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        },
+        {
+          "task": "widowx_put_eggplant_in_basket",
+          "successes": 17,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        }
+      ],
+      "protocol": {
+        "protocol_version": 2,
+        "global_step": 15000,
+        "episodes_per_task": 24,
+        "seed_start": 1000,
+        "seed": 7,
+        "max_steps": 150,
+        "dtype": "fp32",
+        "action_execution": "open_loop_8; execute all eight RVQ actions before replanning",
+        "image_preprocess": "PIL RGB resize 224; no center crop; training image transform",
+        "success": "info.success (never inferred from termination alone)",
+        "simulation": "SimplerEnv prepackaged visual matching; WidowX; 5 Hz",
+        "policy_device": "cpu",
+        "render_device": "cuda:0",
+        "environment_step_limit": 150
+      },
+      "microbatch": 32,
+      "accumulation": 4,
+      "cpus": 2,
+      "gradient_checkpointing": false,
+      "shared_prefix": "results/training/bridge6400_shared_prefix.csv"
+    },
+    {
+      "experiment": "bridge6400_B",
+      "label": "6400分支B",
+      "dataset_trajectories": 6400,
+      "schedule": "first10000 constant2e-5; last5000 constant1e-5",
+      "step": 15000,
+      "final_training_loss": 0.464004248380661,
+      "last100_training_loss": 0.4680278465151787,
+      "validation_ce": 5.3452102226826055,
+      "validation_action_accuracy": 0.13369605654761904,
+      "validation_frames": 3072,
+      "validation_sample_sha256": "77837b7f588969c0a041e4989e96ea4dd17fd33e4c965fda786225beb535fe97",
+      "successes": 37,
+      "episodes": 96,
+      "success_rate": 0.3854166666666667,
+      "per_task": [
+        {
+          "task": "widowx_spoon_on_towel",
+          "successes": 5,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        },
+        {
+          "task": "widowx_carrot_on_plate",
+          "successes": 7,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        },
+        {
+          "task": "widowx_stack_cube",
+          "successes": 8,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        },
+        {
+          "task": "widowx_put_eggplant_in_basket",
+          "successes": 17,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        }
+      ],
+      "protocol": {
+        "protocol_version": 2,
+        "global_step": 15000,
+        "episodes_per_task": 24,
+        "seed_start": 1000,
+        "seed": 7,
+        "max_steps": 150,
+        "dtype": "fp32",
+        "action_execution": "open_loop_8; execute all eight RVQ actions before replanning",
+        "image_preprocess": "PIL RGB resize 224; no center crop; training image transform",
+        "success": "info.success (never inferred from termination alone)",
+        "simulation": "SimplerEnv prepackaged visual matching; WidowX; 5 Hz",
+        "policy_device": "cpu",
+        "render_device": "cuda:0",
+        "environment_step_limit": 150
+      },
+      "microbatch": 32,
+      "accumulation": 4,
+      "cpus": 2,
+      "gradient_checkpointing": false,
+      "shared_prefix": "results/training/bridge6400_shared_prefix.csv"
+    },
+    {
+      "experiment": "bridge6400_C",
+      "label": "6400分支C",
+      "dataset_trajectories": 6400,
+      "schedule": "first10000 constant2e-5; last5000 cosine2e-5 to1e-5",
+      "step": 15000,
+      "final_training_loss": 0.37770670652389526,
+      "last100_training_loss": 0.37935881584882736,
+      "validation_ce": 5.4945369820731385,
+      "validation_action_accuracy": 0.13592819940476192,
+      "validation_frames": 3072,
+      "validation_sample_sha256": "77837b7f588969c0a041e4989e96ea4dd17fd33e4c965fda786225beb535fe97",
+      "successes": 35,
+      "episodes": 96,
+      "success_rate": 0.3645833333333333,
+      "per_task": [
+        {
+          "task": "widowx_spoon_on_towel",
+          "successes": 9,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        },
+        {
+          "task": "widowx_carrot_on_plate",
+          "successes": 10,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        },
+        {
+          "task": "widowx_stack_cube",
+          "successes": 2,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        },
+        {
+          "task": "widowx_put_eggplant_in_basket",
+          "successes": 14,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        }
+      ],
+      "protocol": {
+        "protocol_version": 2,
+        "global_step": 15000,
+        "episodes_per_task": 24,
+        "seed_start": 1000,
+        "seed": 7,
+        "max_steps": 150,
+        "dtype": "fp32",
+        "action_execution": "open_loop_8; execute all eight RVQ actions before replanning",
+        "image_preprocess": "PIL RGB resize 224; no center crop; training image transform",
+        "success": "info.success (never inferred from termination alone)",
+        "simulation": "SimplerEnv prepackaged visual matching; WidowX; 5 Hz",
+        "policy_device": "cpu",
+        "render_device": "cuda:0",
+        "environment_step_limit": 150
+      },
+      "microbatch": 32,
+      "accumulation": 4,
+      "cpus": 2,
+      "gradient_checkpointing": false,
+      "shared_prefix": "results/training/bridge6400_shared_prefix.csv"
+    },
+    {
+      "experiment": "bridge6400_D",
+      "label": "6400分支D",
+      "dataset_trajectories": 6400,
+      "schedule": "first10000 constant2e-5; last5000 linear2e-5 to1e-5",
+      "step": 15000,
+      "final_training_loss": 0.38520756363868713,
+      "last100_training_loss": 0.38692981004714966,
+      "validation_ce": 5.508593635323147,
+      "validation_action_accuracy": 0.13564918154761904,
+      "validation_frames": 3072,
+      "validation_sample_sha256": "77837b7f588969c0a041e4989e96ea4dd17fd33e4c965fda786225beb535fe97",
+      "successes": 38,
+      "episodes": 96,
+      "success_rate": 0.3958333333333333,
+      "per_task": [
+        {
+          "task": "widowx_spoon_on_towel",
+          "successes": 7,
+          "episodes": 24,
+          "invalid_action_tokens": 1
+        },
+        {
+          "task": "widowx_carrot_on_plate",
+          "successes": 15,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        },
+        {
+          "task": "widowx_stack_cube",
+          "successes": 4,
+          "episodes": 24,
+          "invalid_action_tokens": 1
+        },
+        {
+          "task": "widowx_put_eggplant_in_basket",
+          "successes": 12,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        }
+      ],
+      "protocol": {
+        "protocol_version": 2,
+        "global_step": 15000,
+        "episodes_per_task": 24,
+        "seed_start": 1000,
+        "seed": 7,
+        "max_steps": 150,
+        "dtype": "fp32",
+        "action_execution": "open_loop_8; execute all eight RVQ actions before replanning",
+        "image_preprocess": "PIL RGB resize 224; no center crop; training image transform",
+        "success": "info.success (never inferred from termination alone)",
+        "simulation": "SimplerEnv prepackaged visual matching; WidowX; 5 Hz",
+        "policy_device": "cpu",
+        "render_device": "cuda:0",
+        "environment_step_limit": 150
+      },
+      "microbatch": 32,
+      "accumulation": 4,
+      "cpus": 2,
+      "gradient_checkpointing": false,
+      "shared_prefix": "results/training/bridge6400_shared_prefix.csv"
+    },
+    {
+      "experiment": "bridge27575_original",
+      "label": "27575原基准",
+      "dataset_trajectories": 27575,
+      "schedule": "constant2e-5",
+      "step": 15000,
+      "final_training_loss": 3.0311713218688965,
+      "last100_training_loss": 2.9050777769088745,
+      "validation_ce": null,
+      "validation_action_accuracy": null,
+      "validation_frames": null,
+      "validation_sample_sha256": null,
+      "successes": 29,
+      "episodes": 96,
+      "success_rate": 0.3020833333333333,
+      "per_task": [
+        {
+          "task": "widowx_spoon_on_towel",
+          "successes": 7,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        },
+        {
+          "task": "widowx_carrot_on_plate",
+          "successes": 12,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        },
+        {
+          "task": "widowx_stack_cube",
+          "successes": 1,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        },
+        {
+          "task": "widowx_put_eggplant_in_basket",
+          "successes": 9,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        }
+      ],
+      "protocol": {
+        "protocol_version": 2,
+        "global_step": 15000,
+        "episodes_per_task": 24,
+        "seed_start": 1000,
+        "seed": 7,
+        "max_steps": 150,
+        "dtype": "fp32",
+        "action_execution": "open_loop_8; execute all eight RVQ actions before replanning",
+        "image_preprocess": "PIL RGB resize 224; no center crop; training image transform",
+        "success": "info.success (never inferred from termination alone)",
+        "simulation": "SimplerEnv prepackaged visual matching; WidowX; 5 Hz",
+        "policy_device": "cpu",
+        "render_device": "cuda:0",
+        "environment_step_limit": 150
+      },
+      "microbatch": 8,
+      "accumulation": 16,
+      "cpus": 4,
+      "gradient_checkpointing": "enabled in historical trainer; not explicit in run.json",
+      "shared_prefix": null
+    },
+    {
+      "experiment": "bridge27575_cosine",
+      "label": "27575后期余弦",
+      "dataset_trajectories": 27575,
+      "schedule": "first10000 constant2e-5; last5000 cosine2e-5 to1e-5",
+      "step": 15000,
+      "final_training_loss": 2.959132194519043,
+      "last100_training_loss": 2.849061334133148,
+      "validation_ce": 2.9687621189902225,
+      "validation_action_accuracy": 0.20270647321428573,
+      "validation_frames": 3072,
+      "validation_sample_sha256": "77837b7f588969c0a041e4989e96ea4dd17fd33e4c965fda786225beb535fe97",
+      "successes": 37,
+      "episodes": 96,
+      "success_rate": 0.3854166666666667,
+      "per_task": [
+        {
+          "task": "widowx_spoon_on_towel",
+          "successes": 11,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        },
+        {
+          "task": "widowx_carrot_on_plate",
+          "successes": 8,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        },
+        {
+          "task": "widowx_stack_cube",
+          "successes": 5,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        },
+        {
+          "task": "widowx_put_eggplant_in_basket",
+          "successes": 13,
+          "episodes": 24,
+          "invalid_action_tokens": 0
+        }
+      ],
+      "protocol": {
+        "protocol_version": 2,
+        "global_step": 15000,
+        "episodes_per_task": 24,
+        "seed_start": 1000,
+        "seed": 7,
+        "max_steps": 150,
+        "dtype": "fp32",
+        "action_execution": "open_loop_8; execute all eight RVQ actions before replanning",
+        "image_preprocess": "PIL RGB resize 224; no center crop; training image transform",
+        "success": "info.success (never inferred from termination alone)",
+        "simulation": "SimplerEnv prepackaged visual matching; WidowX; 5 Hz",
+        "policy_device": "cpu",
+        "render_device": "cuda:0",
+        "environment_step_limit": 150
+      },
+      "microbatch": 32,
+      "accumulation": 4,
+      "cpus": 2,
+      "gradient_checkpointing": false,
+      "shared_prefix": null
+    }
+  ],
+  "total_models": 8,
+  "total_evaluated_episodes": 768
+}

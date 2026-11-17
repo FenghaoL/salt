@@ -1,2 +1,0 @@
-{"step": 4, "seconds_per_step": 0.42142621241509914, "recon": 0.3440721929073334, "vq": 0.006813408806920052, "align": 0.0, "gradient_norm": 0.08567098528146744, "peak_gpu_gib": 0.05096149444580078, "global_batch_size": 4}
-{"optimizer_step": 6, "heldout_reconstruction_l1": 0.27542927274372586, "validation_episodes": 2, "elapsed_seconds": 0.4769075009971857, "status": "independent_reimplementation"}

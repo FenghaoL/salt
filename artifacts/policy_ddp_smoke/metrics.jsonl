@@ -1,2 +1,0 @@
-{"step": 1, "action_cross_entropy": 18.44424057006836, "seconds_per_step": 0.6474018413573503, "peak_gpu_gib": 8.919515132904053}
-{"step": 2, "action_cross_entropy": 12.779271125793457, "seconds_per_step": 0.18258739821612835, "peak_gpu_gib": 8.922534942626953}

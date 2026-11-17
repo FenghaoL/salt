@@ -1,0 +1,65 @@
+[
+  {
+    "path": "results/training/bridge27575_cosine.csv",
+    "compressed": "results/training/bridge27575_cosine.csv.gz",
+    "original_bytes": 1797493,
+    "gzip_bytes": 939264,
+    "original_sha256": "1797cf9a00c122ac6cdb11797c6aebea3a468ea16ce393ebbd2c1362314e2e95"
+  },
+  {
+    "path": "results/training/bridge27575_original.csv",
+    "compressed": "results/training/bridge27575_original.csv.gz",
+    "original_bytes": 1713985,
+    "gzip_bytes": 894480,
+    "original_sha256": "f639e14f9ad0d07849853444f56c648797d697d021195027c2737817bdb98206"
+  },
+  {
+    "path": "results/training/bridge6400_A.csv",
+    "compressed": "results/training/bridge6400_A.csv.gz",
+    "original_bytes": 576465,
+    "gzip_bytes": 300977,
+    "original_sha256": "7dbec9b8fc7d4dc8ce4df3e03f2b6a7931b1dc286b0d3b227e1221433bc66df6"
+  },
+  {
+    "path": "results/training/bridge6400_B.csv",
+    "compressed": "results/training/bridge6400_B.csv.gz",
+    "original_bytes": 576650,
+    "gzip_bytes": 301339,
+    "original_sha256": "43f912c65efb71b50fa464563c5c9029a43c5fa6c4f7d4ae0d239d158e1a1f4e"
+  },
+  {
+    "path": "results/training/bridge6400_C.csv",
+    "compressed": "results/training/bridge6400_C.csv.gz",
+    "original_bytes": 660518,
+    "gzip_bytes": 346560,
+    "original_sha256": "2b385a108ca81fe3ca6e7804c29fefa17fe5b2696c195339d880b875eafe7eb1"
+  },
+  {
+    "path": "results/training/bridge6400_D.csv",
+    "compressed": "results/training/bridge6400_D.csv.gz",
+    "original_bytes": 660346,
+    "gzip_bytes": 340790,
+    "original_sha256": "0147e4db418b0023c031b242fad91c400cae046801343b505312a09f9cffd81c"
+  },
+  {
+    "path": "results/training/bridge6400_lr5.csv",
+    "compressed": "results/training/bridge6400_lr5.csv.gz",
+    "original_bytes": 1956825,
+    "gzip_bytes": 1032472,
+    "original_sha256": "0347638690c8f3a04bc62848ffb23fc02a5df92e067feedcd74503dba33ccb43"
+  },
+  {
+    "path": "results/training/bridge6400_original.csv",
+    "compressed": "results/training/bridge6400_original.csv.gz",
+    "original_bytes": 1715204,
+    "gzip_bytes": 898923,
+    "original_sha256": "6ff7ade6feb34f0a574534ac7afdc9d2eed831d1e7df8fd563f4c50d7b26780b"
+  },
+  {
+    "path": "results/training/bridge6400_shared_prefix.csv",
+    "compressed": "results/training/bridge6400_shared_prefix.csv.gz",
+    "original_bytes": 1138892,
+    "gzip_bytes": 596828,
+    "original_sha256": "d4fb7cd04d83ff74c368dc9ea98f0c411d74baf3e6f41057792cfedf22f54f79"
+  }
+]
