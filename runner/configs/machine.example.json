@@ -1,0 +1,30 @@
+{
+  "paths": {
+    "train_python": "${SALT_WORK}/envs/train/bin/python",
+    "eval_python": "${SALT_WORK}/envs/eval/bin/python",
+    "output_root": "${SALT_WORK}/runs",
+    "data_root": "${SALT_WORK}/datasets",
+    "selection": "${SALT_WORK}/manifests/bridge27575-selection.json",
+    "statistics": "${SALT_WORK}/datasets/bridge_train_statistics.json",
+    "base_vlm": "${SALT_WORK}/models/minivla",
+    "vq_dir": "${SALT_WORK}/models/bridge_vqvae",
+    "openvla_root": "${SALT_WORK}/external/openvla-mini",
+    "vq_root": "${SALT_WORK}/external/vq_bet_official",
+    "simpler_root": "${SALT_WORK}/external/SimplerEnv",
+    "sim_assets": "${SALT_WORK}/external/SimplerEnv/ManiSkill2_real2sim/data"
+  },
+  "slurm": {
+    "account": "YOUR_ACCOUNT",
+    "train_partition": "gpu-rtx6000",
+    "train_gres": "gpu:rtx_pro_6000_blackwell:1",
+    "train_cpus": 2,
+    "train_memory": "32G",
+    "eval_partition": "gpu",
+    "eval_gres": "gpu:v100:1",
+    "eval_cpus": 16,
+    "eval_memory": "48G",
+    "walltime": "04:00:00",
+    "save_margin_seconds": 600,
+    "email": ""
+  }
+}

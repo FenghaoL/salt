@@ -1,3 +1,11 @@
-# 子集清单不包含在本分支
+# BridgeV2子集选择清单
 
-本分支保留Bridge6400和Bridge27575的实验配置及结果，但不发布原始train.jsonl、selection.json、subset.json。原文件含第三方工作区路径和来源元数据，自动审批未允许披露。复现实验时需从有权提供这些文件的来源单独取得清单，并核对配置中记录的SHA256。这里没有用相同大小的随机子集冒充原子集。
+训练使用BridgeV2原始train中的确定性轨迹选择。原始数据、6400/27575的选择清单和训练归一化统计不随本仓库分发，请从有权提供它们的来源单独获取。
+
+27575实验的`selection`应为JSON，至少包含：
+
+- `num_selected`：27575。
+- `original_train_episodes`：原始train轨迹总数。
+- `indices`：被选择轨迹的原始全局索引，必须唯一且在范围内。
+
+参考清单的SHA256已写入`runner/configs/bridge27575_cosine.json`。运行`run.sh check`时会核对，避免把同样大小的随机子集当成参考实验。新数据选择应使用新的实验名称和配置，并明确记录其身份。

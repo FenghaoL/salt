@@ -1,0 +1,7 @@
+sapien==2.2.2
+gymnasium==0.29.1
+trimesh==5.2.0
+rtree==1.4.1
+ruckig==0.19.4
+mediapy==1.2.7
+OpenEXR==3.5.2

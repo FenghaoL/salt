@@ -1,0 +1,20 @@
+{
+  "unit_tests": 11,
+  "cpu_resume": {
+    "steps": 8,
+    "resume_step": 4,
+    "max_loss_difference": 0.0
+  },
+  "relocated_checkout_with_spaces": {
+    "preflight": "PASS",
+    "cpu_resume_loss_difference": 0.0
+  },
+  "gpu_smoke": {
+    "state": "finished",
+    "training_steps": 4,
+    "resume_step": 2,
+    "simulation_episodes": 1,
+    "performance_benchmark": false
+  },
+  "fresh_environment_install": "not executed; setup plan and existing reference environment tested"
+}

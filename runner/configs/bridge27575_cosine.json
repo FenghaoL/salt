@@ -1,0 +1,29 @@
+{
+  "name": "bridge27575_cosine",
+  "training": {
+    "dataset": "bridge27575",
+    "selection_episodes": 27575,
+    "selection_sha256": "0695e5f2346b70597eefa141cb36e7719132d1a423bdf8ed3a6752eba60a2d62",
+    "steps": 15000,
+    "seed": 7,
+    "global_batch": 128,
+    "microbatch": 32,
+    "gradient_checkpointing": false,
+    "shuffle_buffer": 4096,
+    "learning_rate": 0.00002,
+    "decay_start": 10000,
+    "final_learning_rate": 0.00001,
+    "weight_decay": 0.0,
+    "checkpoint_every": 500,
+    "required_gpu_name": "Blackwell"
+  },
+  "validation": {"enabled": true},
+  "evaluation": {
+    "enabled": true,
+    "episodes_per_task": 24,
+    "max_steps": 150,
+    "seed_start": 1000,
+    "seed": 7,
+    "video_episodes": 5
+  }
+}

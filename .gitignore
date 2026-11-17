@@ -10,3 +10,16 @@ wandb/
 *.zip
 *.mp4
 *.tfrecord*
+
+# Portable runner local configuration and generated runs
+.venv*/
+local-runs/
+external/
+runner/configs/*.local.json
+runs/
+workflow.json
+plan-*.json
+chain.json
+failure.json
+metrics.jsonl
+**/model/run.json
