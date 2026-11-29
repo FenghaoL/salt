@@ -58,8 +58,8 @@ def preflight(m,e,fast=False):
  if any(not isinstance(i,int) or i<0 or i>=selection['original_train_episodes'] for i in indices):raise ValueError('Invalid selected trajectory index')
  sha=file_sha(p['selection'])
  if t.get('selection_sha256') and sha!=t['selection_sha256']:raise ValueError('Selection SHA256 differs from the reference experiment; do not substitute a random subset')
- stats=load(p['statistics'])
- if stats.get('scope')!='full_train' or any(len(stats['action'][k])!=7 for k in ['q01','q99']):raise ValueError('Expected frozen full-train action statistics with7dimensions')
+ from bundle_statistics import validate_statistics
+ validate_statistics(p['statistics'],p['vq_dir'])
  if not (Path(p['base_vlm'])/'checkpoints/latest-checkpoint.pt').is_file():raise FileNotFoundError('Base VLM latest-checkpoint.pt missing')
  if not (Path(p['vq_dir'])/'config.json').is_file() or not (Path(p['vq_dir'])/'checkpoints/model.pt').is_file():raise FileNotFoundError('VQ config/model.pt missing')
  if e['evaluation']['enabled']:
@@ -76,6 +76,7 @@ def training_config(m,e,versions,toy=False):
         learning_rate=t['learning_rate'],final_learning_rate=t['final_learning_rate'],weight_decay=t['weight_decay'],schedule='cosine-tail',
         gradient_checkpointing=t['gradient_checkpointing'],shuffle_buffer=t['shuffle_buffer'],required_gpu_name=t.get('required_gpu_name'),
         torch_version=versions['torch_version'],tensorflow_version=versions['tensorflow_version'])
+ if t.get('strict_determinism'):c['strict_determinism']=True
  c['source_sha256']={f.name:file_sha(f) for f in sorted(RUNTIME.glob('*.py'))}
  if not toy:
   c.update(data_root=p['data_root'],selection=p['selection'],selection_sha256=file_sha(p['selection']),selection_episodes=t['selection_episodes'],
@@ -102,7 +103,8 @@ def action(run):
  if e['validation']['enabled'] and not (run/'validation.json').exists():return dict(kind='validate')
  if e['evaluation']['enabled']:
   for task in e['evaluation'].get('tasks',TASKS):
-   if not all((run/'eval'/task/f'episode-{i:04d}.json').exists() for i in range(e['evaluation']['episodes_per_task'])):return dict(kind='eval',task=task)
+   if not all((run/'eval'/task/f'episode-{i:04d}.json').exists() for i in range(e['evaluation']['episodes_per_task'])):
+    return dict(kind='eval') if e['evaluation'].get('group_tasks') else dict(kind='eval',task=task)
  return None
 
 def resource_args(m,kind):
@@ -164,11 +166,13 @@ def segment(run,plan):
  if not match or match[1] in ['Unknown','N/A']:raise RuntimeError('Cannot determine job deadline')
  deadline=datetime.datetime.fromisoformat(match[1]).timestamp()-s['save_margin_seconds'];ready=run/('ready-'+job)
  if a['kind']=='train':
+  if e['training'].get('strict_determinism'):
+   env.update(CUBLAS_WORKSPACE_CONFIG=':4096:8',PYTHONHASHSEED=str(e['training']['seed']))
   command=[p['train_python'],'-u',str(RUNTIME/'train_worker.py'),'--run-dir',str(run/'model'),'--stop-at-epoch',str(deadline),'--ready-file',str(ready)]
   if e.get('smoke_segment_updates'):command+=['--segment-updates',str(e['smoke_segment_updates'])]
  elif a['kind']=='validate':command=[p['train_python'],'-u',str(RUNTIME/'validate_lr5_screen.py'),'--run-dir',str(run/'model'),'--output',str(run/'validation.json')]
  else:
-  v=e['evaluation'];command=[p['eval_python'],'-u',str(RUNTIME/'eval_minivla_simpler.py'),'--run-dir',str(run/'model'),'--output',str(run/'eval'),'--tasks',a['task'],
+  v=e['evaluation'];command=[p['eval_python'],'-u',str(RUNTIME/'eval_minivla_simpler.py'),'--run-dir',str(run/'model'),'--output',str(run/'eval'),'--tasks',*([a['task']] if 'task' in a else v.get('tasks',TASKS)),
       '--episodes-per-task',str(v['episodes_per_task']),'--max-steps',str(v['max_steps']),'--seed-start',str(v['seed_start']),'--seed',str(v['seed']),
       '--video-episodes',str(v['video_episodes']),'--policy-device','cpu','--dtype','fp32']
  c=load(run/'model/run.json')['training']

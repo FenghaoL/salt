@@ -46,6 +46,11 @@ def build(config, branch):
     for filename, digest in config.get('source_sha256', {}).items():
         if file_sha(Path(__file__).parent/filename) != digest:
             raise RuntimeError('Training/data source changed since run initialization: '+filename)
+    if config.get('strict_determinism'):
+        if os.environ.get('CUBLAS_WORKSPACE_CONFIG') != ':4096:8':
+            raise RuntimeError('Set CUBLAS_WORKSPACE_CONFIG=:4096:8 before starting training')
+        torch.backends.cudnn.benchmark = False
+        torch.use_deterministic_algorithms(True, warn_only=False)
     setup_runtime(config['seed'], config['cpus'])
     if config['mode'] == 'toy':
         data = tf.data.Dataset.range(97).shuffle(16, seed=config['seed']).repeat()
@@ -69,14 +74,14 @@ def build(config, branch):
         for path_key, hash_key in [('statistics', 'statistics_sha256'), ('vq_weights', 'vq_weights_sha256'), ('selection', 'selection_sha256')]:
             if file_sha(config[path_key]) != config[hash_key]:
                 raise RuntimeError('Frozen training artifact changed: ' + path_key)
+        from bundle_statistics import validate_statistics
+        validate_statistics(config['statistics'], config['vq_dir'])
         stats = json.loads(Path(config['statistics']).read_text())
-        if stats['scope'] != 'full_train' and not config.get('allow_test_statistics', False):
-            raise RuntimeError('Production requires full-train normalization, not pilot statistics')
         # Frozen statistics are identified by SHA256, independent of their old storage path.
         data = training_dataset(config, stats)
         iterator = iter(data)
         from prismatic.models import load
-        from prismatic.vla.action_tokenizer import VQActionTokenizer
+        from salt_adapter import freeze_action_model, load_action_tokenizer
         from prismatic.vla.datasets.datasets import RLDSBatchTransform
         from prismatic.util.data_utils import PaddedCollatorForActionPrediction
         from PIL import Image
@@ -90,10 +95,9 @@ def build(config, branch):
             raise RuntimeError('Gradient checkpointing setting mismatch')
         model.llm_backbone.llm.config.use_cache = False
         tokenizer = model.llm_backbone.tokenizer
-        action_tokenizer = VQActionTokenizer(tokenizer, vq_vae_path=config['vq_dir'], device='cpu', use_extra=True)
+        action_tokenizer = load_action_tokenizer(tokenizer, config)
         vq = action_tokenizer.vq_vae
-        for module in (vq.encoder, vq.decoder, vq.vq_layer):
-            module.eval().requires_grad_(False)
+        freeze_action_model(vq)
         transform = RLDSBatchTransform(action_tokenizer, tokenizer, model.vision_backbone.get_image_transform(),
                                        model.llm_backbone.prompt_builder_fn)
         collator = PaddedCollatorForActionPrediction(min(tokenizer.model_max_length, 2048), tokenizer.pad_token_id)

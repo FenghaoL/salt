@@ -154,8 +154,8 @@ class Snapshots:
         self.scheduler.load_state_dict(state['scheduler'])
         if self.vq is not None:
             self.vq.load_state_dict(state['vq'])
-            for module in (self.vq.encoder, self.vq.decoder, self.vq.vq_layer):
-                module.eval().requires_grad_(False)
+            from salt_adapter import freeze_action_model
+            freeze_action_model(self.vq)
         self.tf_checkpoint.read(str(folder / 'input')).assert_consumed()
         # Restore RNG LAST: model/optimizer/iterator construction must not change the continued sequence.
         restore_rng(state['rng'])

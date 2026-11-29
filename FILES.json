@@ -12,8 +12,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5853,
-      "sha256": "5323ac68a1a500a9bf8bb29615333a0117fd23ec5598218f6f93698d91d15e88"
+      "bytes": 5926,
+      "sha256": "1cf70ed3fcb636279879193634e92732e0e9d953df2bb86d6e59d15505fbc213"
     },
     {
       "path": "configs/a40-estimate.md",
@@ -236,6 +236,11 @@
       "sha256": "25b3a65e29cb0dca1543375fa1c0bac68d541908c0b8df753c289a5c2ffc0e67"
     },
     {
+      "path": "results/seed42-tokenizer-comparison.json",
+      "bytes": 5078,
+      "sha256": "b285e6ccddaf7fdc8f1bb950fceff3e9ad416315f819e3a6db3deb44eedc08e0"
+    },
+    {
       "path": "results/summary.csv",
       "bytes": 1470,
       "sha256": "0a65a1067595b344f7cb191770a2a282bdf696986b4be7dd9a7fdb99e1d207c8"
@@ -392,13 +397,18 @@
     },
     {
       "path": "runner/cli.py",
-      "bytes": 19986,
-      "sha256": "b3c6f8dbc3a567be6a9133ff9b99d46a37a6a886f76e4d334c1e4ff2c67d761e"
+      "bytes": 20192,
+      "sha256": "c29af0100666121cba156f4220d5ad1438c8e7a4b4950f923ff67254c696e9ff"
     },
     {
       "path": "runner/configs/bridge27575_cosine.json",
       "bytes": 734,
       "sha256": "842bc7a39bcff592f5752d71f3c637b0acf40ec0061b7ec72036649b37aa7ae4"
+    },
+    {
+      "path": "runner/configs/bridge27575_cosine_seed42_strict.json",
+      "bytes": 810,
+      "sha256": "1afe9523ac1523d509eaf3f24eac9625b281c90054a77305d5949e2fb73e02b9"
     },
     {
       "path": "runner/configs/machine.example.json",
@@ -431,9 +441,14 @@
       "sha256": "50e341e73800c35a7ebd218a79bff8f7df0b1272f07c377d6410f6c697d9c790"
     },
     {
+      "path": "runner/runtime/bundle_statistics.py",
+      "bytes": 1176,
+      "sha256": "949062f7cb0ec7538397e24f0167cdf6ca40ac4e7236b467240e821bbb517803"
+    },
+    {
       "path": "runner/runtime/eval_minivla_simpler.py",
-      "bytes": 17610,
-      "sha256": "8c0fd092a5ba733d24ce7e8f3350bdbd33901e773bffabd14387a1a377068ca0"
+      "bytes": 17476,
+      "sha256": "ec204d501ede819c3ebcf3eb60bc9e6b35d6309649717b45ccb70678327cc7db"
     },
     {
       "path": "runner/runtime/libero_step_timing.py",
@@ -442,8 +457,18 @@
     },
     {
       "path": "runner/runtime/resume_state.py",
-      "bytes": 6968,
-      "sha256": "d8eace0b43fabea7bee7905754f524ecf196c54ac812ad9bd33b07119375e645"
+      "bytes": 6934,
+      "sha256": "86af9a8e888536d758f0a10ccf04b86ae3f381891f386d76027adbc2845b8566"
+    },
+    {
+      "path": "runner/runtime/salt_adapter.py",
+      "bytes": 4208,
+      "sha256": "fbde5b716525472406d8748763739407f66bd767a8880ce06fbc534af6931317"
+    },
+    {
+      "path": "runner/runtime/salt_model.py",
+      "bytes": 5719,
+      "sha256": "f5b4651016757863d8d73f53c69429e9b4c0b6ffd29eb2900bb93e762894bd09"
     },
     {
       "path": "runner/runtime/summarize_minivla_eval.py",
@@ -457,8 +482,8 @@
     },
     {
       "path": "runner/runtime/train_worker.py",
-      "bytes": 13374,
-      "sha256": "252a872fab69986143cfc4279ef8ee02d39951421eca82ada004116fee6f48b5"
+      "bytes": 13503,
+      "sha256": "f7226ae4edcd9e59a49bea19584f49d09312609da27e1eeb2b318052ad2d3203"
     },
     {
       "path": "runner/runtime/validate_bridge_val.py",
@@ -969,6 +994,46 @@
       "path": "setup.sh",
       "bytes": 173,
       "sha256": "3ef7fd9c3b0b0c7bb7f4320737a5ce7614c5ca324698795e32fb548a6e4520eb"
+    },
+    {
+      "path": "tokenizer/README.md",
+      "bytes": 2499,
+      "sha256": "9ea271e70aaf270397ad26b25b013c97bfd10993fb9a507c0586eb43d63602f0"
+    },
+    {
+      "path": "tokenizer/blackwell.py",
+      "bytes": 387,
+      "sha256": "6d5929748c1fbdbe11ec714d56f00310b85022d0cfe5e27eff8f25b57475ec0c"
+    },
+    {
+      "path": "tokenizer/episodes.py",
+      "bytes": 4876,
+      "sha256": "36fe4bb2961a81fee91875746ad794586915921169931e07483cb192169d2347"
+    },
+    {
+      "path": "tokenizer/launch_policy.py",
+      "bytes": 2712,
+      "sha256": "3ce24dbf52bb6c519d5fdd8080392ef78ee438246af068d60be4a65e0673993c"
+    },
+    {
+      "path": "tokenizer/pipeline.py",
+      "bytes": 9532,
+      "sha256": "373e91b1ef336659ada00bc11bd37b85e6a8b3bcd5497e495b98586964f04b8b"
+    },
+    {
+      "path": "tokenizer/pipeline.sbatch",
+      "bytes": 72,
+      "sha256": "59758513bbac198860735cc781ec0d005723619f40382a96b27e1bdcb1fd86a0"
+    },
+    {
+      "path": "tokenizer/prepare_bundle.py",
+      "bytes": 2842,
+      "sha256": "f4a9b4f8cb50856e03ebc6931b0a0fcba78b1dd02b35c262bf55cad412d95666"
+    },
+    {
+      "path": "tokenizer/train.py",
+      "bytes": 10115,
+      "sha256": "2e977297c6dd3dcba02a17045ff9856dff8ba67b2ba61f29f7e38d211339782f"
     },
     {
       "path": "unpack_data.py",

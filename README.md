@@ -16,6 +16,7 @@ python unpack_data.py
 仓库为私有仓库，需要访问权限和GitHub认证。校验、解压及读取结果只需要Python3，不需要GPU。
 
 - [实验结果汇总](results/SUMMARY_ZH.md)
+- [SALT tokenizer、确定性配置与最新对照](tokenizer/README.md)
 - [汇总CSV](results/summary.csv)和[逐回合结果](results/episodes.csv)
 - [训练曲线](results/training/)与[验证结果](results/validation/)
 

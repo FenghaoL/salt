@@ -91,7 +91,7 @@ class Policy:
         import numpy as np
         import torch
         from prismatic.models import load
-        from prismatic.vla.action_tokenizer import VQActionTokenizer
+        from salt_adapter import freeze_action_model, load_action_tokenizer
         run_dir = run_dir.resolve()
         config = json.loads((run_dir/'run.json').read_text())['training']
         latest = json.loads((run_dir/'latest.json').read_text())
@@ -115,12 +115,10 @@ class Policy:
             raise RuntimeError('Invalid checkpoint payload')
         self.model = load(Path(config['base_vlm']))
         self.model.load_state_dict(state['model'], strict=True)
-        self.action_tokenizer = VQActionTokenizer(self.model.llm_backbone.tokenizer,
-                vq_vae_path=config['vq_dir'], device='cpu', use_extra=True)
+        self.action_tokenizer = load_action_tokenizer(self.model.llm_backbone.tokenizer, config)
         vq = self.action_tokenizer.vq_vae
         vq.load_state_dict(state['vq'])
-        for module in (vq.encoder, vq.decoder, vq.vq_layer):
-            module.eval().requires_grad_(False)
+        freeze_action_model(vq)
         self.step = state['global_step']
         self.checkpoint = str(directory)
         del state
