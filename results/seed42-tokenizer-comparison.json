@@ -135,6 +135,72 @@
         "successes": 31,
         "success_rate": 0.3229166666666667
       }
+    },
+    "native_vq_control_step6000": {
+      "policy_seed": 42,
+      "last_100_training_loss": 3.184484839439392,
+      "validation_cross_entropy": 3.256444969214499,
+      "validation_action_token_accuracy": 0.18373325892857142,
+      "widowx": {
+        "tasks": [
+          {
+            "task": "widowx_spoon_on_towel",
+            "episodes": 24,
+            "successes": 2
+          },
+          {
+            "task": "widowx_carrot_on_plate",
+            "episodes": 24,
+            "successes": 4
+          },
+          {
+            "task": "widowx_stack_cube",
+            "episodes": 24,
+            "successes": 0
+          },
+          {
+            "task": "widowx_put_eggplant_in_basket",
+            "episodes": 24,
+            "successes": 3
+          }
+        ],
+        "episodes": 96,
+        "successes": 9,
+        "success_rate": 0.09375
+      }
+    },
+    "stanford_vq_seed42": {
+      "policy_seed": 42,
+      "last_100_training_loss": 2.810479142665863,
+      "validation_cross_entropy": 2.938340099217991,
+      "validation_action_token_accuracy": 0.2034970238095238,
+      "widowx": {
+        "tasks": [
+          {
+            "task": "widowx_spoon_on_towel",
+            "episodes": 24,
+            "successes": 17
+          },
+          {
+            "task": "widowx_carrot_on_plate",
+            "episodes": 24,
+            "successes": 7
+          },
+          {
+            "task": "widowx_stack_cube",
+            "episodes": 24,
+            "successes": 11
+          },
+          {
+            "task": "widowx_put_eggplant_in_basket",
+            "episodes": 24,
+            "successes": 5
+          }
+        ],
+        "episodes": 96,
+        "successes": 40,
+        "success_rate": 0.4166666666666667
+      }
     }
   },
   "native_salt_paired": {
@@ -152,6 +218,24 @@
       "episodes": 96,
       "native_only": 23,
       "reference_only": 19
+    },
+    "native_vq_control_step6000": {
+      "episodes": 96,
+      "native_only": 30,
+      "reference_only": 4,
+      "both_success": 5,
+      "neither_success": 57,
+      "sample_order_mismatches": 0,
+      "matched_policy_action_normalization": true
+    },
+    "stanford_vq_seed42": {
+      "episodes": 96,
+      "native_only": 18,
+      "reference_only": 23,
+      "both_success": 17,
+      "neither_success": 38,
+      "sample_order_mismatches": 0,
+      "matched_policy_action_normalization": false
     }
   },
   "strict_repeatability": {
@@ -189,7 +273,8 @@
   },
   "interpretation": [
     "Token prediction loss uses a different target vocabulary for each tokenizer.",
-    "Native SALT step-6000 uses its bundle normalization. The historical Stanford VQ policy uses training seed 7.",
-    "The matched Stanford seed-42 policy is not included until its evaluation completes."
+    "Native SALT step-6000 and native VQ control share tokenizer initialization, tokenizer training data and normalization. Their alignment weights are 0.01 and 0.",
+    "Stanford VQ seed 42 has matching policy data order and evaluation cases but uses the original Stanford tokenizer and the prior action normalization.",
+    "The historical Stanford VQ strict replay used policy seed 7."
   ]
 }
